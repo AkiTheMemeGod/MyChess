@@ -25,7 +25,7 @@ def main():
     clock = pg.time.Clock()
     screen.fill(pg.Color('white'))
     gs = GameState()
-    print(gs.board)
+    # print(gs.board)
     loadImages()
     running = True
 
