@@ -20,7 +20,7 @@ def loadImages():
 def main():
     pg.init()
 
-    screen = pg.display.set_mode((HEIGHT, WIDTH))
+    screen = pg.display.set_mode((HEIGHT, WIDTH), vsync=1)
 
     clock = pg.time.Clock()
     screen.fill(pg.Color('white'))
@@ -29,11 +29,30 @@ def main():
     loadImages()
     running = True
 
+    sqSelected = ()
+    playerClicks = []
+
     while running:
         for e in pg.event.get():
             if e.type == pg.QUIT:
                 running = False
+
+            elif e.type == pg.MOUSEBUTTONDOWN:
+
+                location = pg.mouse.get_pos()
+                col = location[0] // SQ_SIZE
+                row = location[1] // SQ_SIZE
+                if sqSelected == (row, col):
+                    sqSelected = ()
+                    playerClicks = []
+                sqSelected = (row, col)
+                print(sqSelected)
+
+
         drawGameState(screen, gs)
+
+        
+
         clock.tick(MAX_FPS)
         pg.display.flip()
 
